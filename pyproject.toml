@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fatbear-upscale"
+version = "0.1.0"
+description = "胖熊超分 — local, no-login image upscaler: 2x/3x/4x and 4K/8K targets"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["Pillow>=10"]
+
+[project.scripts]
+fatbear-upscale = "fatbear_upscale:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
