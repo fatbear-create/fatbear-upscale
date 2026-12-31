@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FatBear Upscale — local image upscaling, no uploads</title>
+<meta name="description" content="FatBear Upscale is a free, open-source, local image upscaling tool. Enlarge images 2x/3x/4x or to 4K/8K targets with denoise, sharpening and color enhancement. Nothing is uploaded.">
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:760px;margin:0 auto;padding:48px 20px 64px;line-height:1.65;color:#1c1c1e;background:#fff}
+h1{font-size:2.2rem;margin:0 0 8px}.tag{color:#555;font-size:1.1rem;margin-top:0}
+h2{margin-top:36px}code,pre{background:#f4f4f5;border-radius:6px}
+code{padding:2px 6px}pre{padding:14px 16px;overflow-x:auto}
+a{color:#0969da}footer{margin-top:48px;color:#666;font-size:.92rem;border-top:1px solid #e5e5e5;padding-top:16px}
+@media(prefers-color-scheme:dark){body{background:#111;color:#eee}.tag,footer{color:#aaa}code,pre{background:#222}a{color:#6cb6ff}}
+</style>
+</head>
+<body>
+<h1>FatBear Upscale</h1>
+<p class="tag">A free, open-source image upscaler that runs entirely on your own machine. No login, no uploads, no API key.</p>
+<h2>What it does</h2>
+<ul>
+<li>Enlarge images <strong>2x / 3x / 4x</strong>, or target <strong>4K (3840px long edge)</strong> / <strong>8K (7680px long edge)</strong></li>
+<li>Built-in denoise, sharpening and color enhancement</li>
+<li>Modes: <code>general</code>, <code>portrait</code> (soft), <code>anime</code> (crisp and vivid), <code>text</code> (high contrast for screenshots)</li>
+<li>Batch-process a whole folder in one command</li>
+<li>Your photos never leave your computer — everything is local</li>
+</ul>
+<h2>Install</h2>
+<pre>pip install fatbear-upscale   # or: pip install .</pre>
+<h2>Usage</h2>
+<pre># Enlarge 4x
+fatbear-upscale photo.jpg -s 4
+
+# Target 4K / 8K
+fatbear-upscale photo.jpg -t 4k
+fatbear-upscale photo.jpg -t 8k -o out/
+
+# Batch a folder, portrait mode
+fatbear-upscale ./photos -s 3 -m portrait
+
+# Anime / text-screenshot modes
+fatbear-upscale art.png -m anime
+fatbear-upscale screenshot.png -m text</pre>
+<h2>How it works</h2>
+<p>Median denoise, Lanczos high-quality resize, unsharp-mask sharpening, then contrast and color enhancement — all locally. Detail that is completely lost cannot be invented back; AI-redraw upscaling (e.g. Real-ESRGAN) is on the roadmap as an optional backend.</p>
+<h2>Source and license</h2>
+<p>Source code, issues and releases: <a href="https://github.com/fatbear-create/fatbear-upscale">github.com/fatbear-create/fatbear-upscale</a>. MIT licensed, non-commercial personal project by an independent developer in Ningbo, China.</p>
+<footer>Contact: founder@fatbear-upscale.is-a.dev</footer>
+</body>
+</html>
